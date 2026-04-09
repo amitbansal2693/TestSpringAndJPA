@@ -1,0 +1,157 @@
+# TestSpringMaven
+
+This repository is a **Spring Boot + Maven practice workspace**.
+It contains multiple small examples in one project to practice:
+
+- Spring Boot application setup
+- REST APIs with controllers/services
+- AOP (logging, performance, security checks, retry, mock transaction flow)
+- Bean lifecycle callbacks
+- Custom stereotype annotations
+- Basic JPA starter setup (scaffold)
+- Apache POI Excel reading utility
+
+## What This Project Has (in points)
+
+- **Build setup:** Maven project (`pom.xml`) with Java 17 and Spring Boot 3.1.5.
+- **Web practice:** `spring-boot-starter-web` with sample REST endpoints.
+- **AOP practice:** `spring-boot-starter-aop` with `@Before`, `@AfterReturning`, and `@Around` advices.
+- **Service layer practice:** `UserService` + `UserServiceImpl` abstraction.
+- **Model interface practice:** `User` and `Address` modeled as interfaces and returned via anonymous implementations.
+- **Security concept practice:** simple `AuthService` used from aspect for authorization check.
+- **Lifecycle practice:** `@PostConstruct`, `@PreDestroy`, `InitializingBean`, and `DisposableBean` examples.
+- **JPA practice scaffold:** dependency and `TestJPA.java` placeholder to extend with entity/repository work.
+- **Utility practice:** Excel import using Apache POI in `TestImport.java`.
+
+## Practice Areas by Module
+
+### 1) REST + Dependency Injection
+- **Entry:** `src/main/java/com/example/demo/DemoApplication.java`
+- **Controller:** `src/main/java/com/example/demo/controller/UserController.java`
+- **Service interface:** `src/main/java/com/example/demo/service/UserService.java`
+- **Service implementation:** `src/main/java/com/example/demo/service/UserServiceImpl.java`
+- **Practice focus:** constructor injection, layered architecture, JSON response generation.
+
+### 2) Custom Annotation / Stereotype
+- **Custom annotation:** `src/main/java/com/example/demo/model/MyController.java`
+- **Usage sample:** `src/main/java/com/example/demo/controller/TestController.java`
+- **Practice focus:** composed annotations (`@Controller` + `@ResponseBody`) with `@AliasFor`.
+
+### 3) AOP Concepts
+- **Aspect:** `src/main/java/com/example/aspect/CommonAspect.java`
+- **Business service:** `src/main/java/com/example/service/OrderService.java`
+- **AOP app entry:** `src/main/java/com/example/aopdemo/AOPDemo.java`
+- **Practice focus:**
+  - Cross-cutting logs
+  - Execution time measurement
+  - Authorization gate before method call
+  - Mock transaction begin/commit hooks
+  - Retry loop with max attempts
+
+### 4) Bean Lifecycle
+- **Lifecycle app entry:** `src/main/java/com/example/lifecycle/LifeCycle.java`
+- **Annotation-based lifecycle:** `src/main/java/com/example/lifecycle/Battery.java`
+- **Interface-based lifecycle:** `src/main/java/com/example/lifecycle/Car.java`
+- **Practice focus:** bean creation, init callbacks, destroy callbacks, container lifecycle.
+
+### 5) JPA Starter (Scaffold)
+- **Starter file:** `src/main/java/com/example/jpa/TestJPA.java`
+- **Practice focus:** placeholder for future repository/entity configuration.
+
+### 6) Excel Import Utility
+- **Utility class:** `src/main/java/TestImport.java`
+- **Input file:** `src/main/resources/SEPR-1.xlsx`
+- **Practice focus:** reading row data from all sheets and formatting output values.
+
+## Project Structure
+
+```text
+TestSpringMaven/
+- pom.xml
+- src/main/java/
+  - TestImport.java
+  - com/example/
+    - aopdemo/
+      - AOPDemo.java
+    - aspect/
+      - CommonAspect.java
+    - demo/
+      - DemoApplication.java
+      - controller/
+        - UserController.java
+        - TestController.java
+      - model/
+        - User.java
+        - Address.java
+        - MyController.java
+      - service/
+        - UserService.java
+        - UserServiceImpl.java
+    - jpa/
+      - TestJPA.java
+    - lifecycle/
+      - LifeCycle.java
+      - Battery.java
+      - Car.java
+    - security/
+      - AuthService.java
+    - service/
+      - OrderService.java
+      - TestService.java
+  - org/sample/
+    - Main.java
+- src/main/resources/
+  - SEPR-1.xlsx
+- src/test/java/
+```
+
+## Dependencies Used
+
+From `pom.xml`:
+
+- `spring-boot-starter-web`
+- `spring-boot-starter-aop`
+- `spring-boot-starter-data-jpa`
+- `spring-boot-starter-test` (test scope)
+- `jackson-databind`
+- `poi-ooxml` (Apache POI)
+
+## How to Run (examples)
+
+Use Maven from project root:
+
+```bash
+cd /Users/amit.k.bansal/Documents/TestSpringMaven
+mvn clean compile
+```
+
+Run the main Spring Boot app:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.main-class=com.example.demo.DemoApplication
+```
+
+Run AOP practice app:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.main-class=com.example.aopdemo.AOPDemo
+```
+
+Run lifecycle practice app:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.main-class=com.example.lifecycle.LifeCycle
+```
+
+Run Excel utility directly (class execution style):
+
+```bash
+mvn -q -DskipTests exec:java -Dexec.mainClass=TestImport
+```
+
+## Notes
+
+- This is a **practice/learning project**, not a production-hardened template.
+- Some modules are intentionally minimal to focus on one concept at a time.
+- Extend the JPA area by adding entities, repositories, and datasource config.
+
